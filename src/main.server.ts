@@ -1,8 +1,12 @@
-import { BootstrapContext, bootstrapApplication } from '@angular/platform-browser';
-import { App } from './app/app';
-import { config } from './app/app.config.server';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { provideServerRendering } from '@angular/platform-server';
 
-const bootstrap = (context: BootstrapContext) =>
-    bootstrapApplication(App, config, context);
+// Funkce pro bootstrap Angular aplikace na serveru
+const bootstrap = () => bootstrapApplication(AppComponent, {
+  providers: [
+    provideServerRendering()
+  ]
+});
 
 export default bootstrap;
